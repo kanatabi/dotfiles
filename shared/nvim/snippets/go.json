@@ -30,5 +30,26 @@
             "}"
         ],
         "description": "http middleware wrapping next.ServeHTTP"
+    },
+    "http client": {
+        "prefix": "hc",
+        "body": [
+            "client := &http.Client{Timeout: ${1:10} * time.Second}",
+            "req, err := http.NewRequestWithContext(${2:ctx}, ${3:http.MethodGet}, ${4:url}, ${5:nil})",
+            "if err != nil {",
+            "\treturn ${6:err}",
+            "}",
+            "resp, err := client.Do(req)",
+            "if err != nil {",
+            "\treturn ${7:err}",
+            "}",
+            "defer resp.Body.Close()",
+            "data, err := io.ReadAll(resp.Body)",
+            "if err != nil {",
+            "\treturn ${8:err}",
+            "}",
+            "$0"
+        ],
+        "description": "http.Client request with context, timeout, body close, and ReadAll"
     }
 }
